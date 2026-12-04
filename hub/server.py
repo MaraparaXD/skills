@@ -1,6 +1,7 @@
 import json
 import logging
 import os
+import threading
 import time
 from functools import wraps
 
@@ -13,6 +14,8 @@ mcp = MCPServer("Engineering Skills Hub")
 audit = logging.getLogger("engineering_skills_hub.audit")
 audit.addHandler(logging.NullHandler())
 audit.propagate = False
+MAX_CONCURRENT_TOOL_CALLS = 8
+_tool_slots = threading.BoundedSemaphore(MAX_CONCURRENT_TOOL_CALLS)
 
 def _configure_audit():
     target = os.environ.get("ENGINEERING_HUB_AUDIT_LOG")
@@ -35,12 +38,20 @@ def audited(name):
         def wrapped(*args, **kwargs):
             started = time.monotonic()
             outcome = "ok"
+            acquired = False
             try:
+                acquired = _tool_slots.acquire(blocking=False)
+                if not acquired:
+                    outcome = "busy"
+                    raise ToolError("Hub concurrency limit reached")
                 return function(*args, **kwargs)
             except Exception:
-                outcome = "error"
+                if outcome == "ok":
+                    outcome = "error"
                 raise
             finally:
+                if acquired:
+                    _tool_slots.release()
                 event = {"event": "tool_call", "tool": name, "outcome": outcome,
                          "duration_ms": round((time.monotonic() - started) * 1000)}
                 audit.info(json.dumps(event, separators=(",", ":")))
@@ -96,7 +107,8 @@ def get_hub_info() -> dict:
     except (ValueError, OSError, UnicodeError):
         raise ToolError("Unable to read build metadata") from None
     return {**version, "profile": profile, "enabled_integrations": enabled_integrations,
-            "page_size_chars": PAGE_SIZE, "max_skill_bytes": MAX_SKILL_BYTES, "max_search_results": 10}
+            "page_size_chars": PAGE_SIZE, "max_skill_bytes": MAX_SKILL_BYTES,
+            "max_search_results": 10, "max_concurrent_tool_calls": MAX_CONCURRENT_TOOL_CALLS}
 
 _configure_audit()
 
