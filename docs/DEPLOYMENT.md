@@ -6,11 +6,10 @@ Use a separate unprivileged service account and a versioned read-only checkout. 
 As an administrator, create a dedicated account and install Python 3.11+ with venv support. Provision an SSH key from your client; verify the host key via an independent trusted channel. Keep the checkout and venv owned by a separate deployment identity, readable/executable but not writable by the MCP runtime account. Example deployment directory: /opt/engineering-skills-hub. Clone this repository at an approved commit and run:
 ```sh
 cd /opt/engineering-skills-hub
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m unittest discover -s tests -v
+uv sync --locked --python 3.14
+uv run --locked python -m unittest discover -s tests -v
 ```
-Before production, resolve and pin the SDK and transitive dependencies, review existing skill licenses and run a real MCP client smoke test. No deploy has been performed by this PR.
+The committed `uv.lock` pins the SDK and transitive dependencies. Before production, review every enabled skill license and run the configured client smoke tests. No deploy has been performed by this PR.
 
 Use a dedicated SSH key with a forced command in authorized_keys (replace PUBLIC_KEY):
 ```text

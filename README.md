@@ -15,12 +15,11 @@ The server exposes list_skills, search_skills and read_skill. It does not execut
 
 ## Run locally
 ```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-.venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m hub.server
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -v
+uv run --locked python -m hub.server
 ```
-The last command uses MCP stdio (not an interactive shell). Configure your client to launch it. See deployment guide for SSH transport.
+The last command uses MCP stdio. Configure a client to launch it. See the deployment guide for the SSH transport.
 
 ## Claude plugin compatibility
 `/plugin marketplace add MaraparaXD/skills` then install the desired plugin from `local-design-skillstack`. Existing standalone skill install paths have changed; use an explicitly selected skill folder under `skills/`, not a recursive copy of the entire repo. Marketplace behavior must be verified before merging.
