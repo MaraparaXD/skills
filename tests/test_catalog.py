@@ -1,4 +1,6 @@
 import json
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -38,7 +40,19 @@ class CatalogTests(unittest.TestCase):
             (root / "skills").mkdir()
             (root / "secret").mkdir()
             (root / "secret/SKILL.md").write_text("secret")
-            (root / "skills/escape").symlink_to(root / "secret", target_is_directory=True)
+            link = root / "skills/escape"
+            try:
+                link.symlink_to(root / "secret", target_is_directory=True)
+            except OSError:
+                if os.name != "nt":
+                    raise
+                result = subprocess.run(
+                    ["cmd.exe", "/c", "mklink", "/J", str(link), str(root / "secret")],
+                    capture_output=True,
+                    check=False,
+                )
+                if result.returncode:
+                    self.skipTest("Windows symlink and junction creation are unavailable")
             (root / "catalog.json").write_text(json.dumps([{"id":"escape","category":"test",
                 "status":"curated","description":"test","path":"skills/escape/SKILL.md"}]))
             with self.assertRaises(ValueError):
