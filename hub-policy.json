@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "default_profile": "default",
+  "legacy_allowlist": [],
+  "profiles": {
+    "default": {
+      "skill_allowlist": [
+        "multi-agent-orchestrator",
+        "token-optimizer",
+        "backend-engineering",
+        "database-engineering",
+        "secure-coding",
+        "devsecops-engineering",
+        "ai-engineering",
+        "computer-vision",
+        "ai-security",
+        "automated-testing"
+      ],
+      "integration_allowlist": []
+    }
+  }
+}
