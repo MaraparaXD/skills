@@ -19,14 +19,14 @@ The hub itself is deliberately a read-only catalog MCP. It does not proxy these 
 
 ## Client configuration templates
 
-These templates are examples, not installed configurations. Replace `HOST`, `MCP_USER`, key path, and release path only after the dedicated account/forced-command design has been approved. They assume a future SSH forced command that accepts no client command payload and starts the MCP stdio entrypoint. The current server account policy allows only `tiago`, so the future dedicated account requires a reviewed `AllowUsers` amendment; nothing in this repository changes VPS SSH policy.
+Set the host, SSH login and path to the dedicated key from the [deployment procedure](DEPLOYMENT.md). The login accepts the Hub key only through a forced stdio command.
 
 Codex `config.toml`:
 
 ```toml
 [mcp_servers.engineering_skills_hub]
 command = "ssh"
-args = ["-i", "C:/Users/USER/.ssh/engineering_hub", "-o", "IdentitiesOnly=yes", "MCP_USER@HOST"]
+args = ["-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "IdentitiesOnly=yes", "-i", "C:/Users/USER/.ssh/engineering_hub", "MCP_USER@HOST"]
 startup_timeout_sec = 20
 tool_timeout_sec = 30
 ```
@@ -39,7 +39,7 @@ Claude Code project `.mcp.json`:
     "engineering-skills-hub": {
       "type": "stdio",
       "command": "ssh",
-      "args": ["-i", "C:/Users/USER/.ssh/engineering_hub", "-o", "IdentitiesOnly=yes", "MCP_USER@HOST"]
+      "args": ["-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "IdentitiesOnly=yes", "-i", "C:/Users/USER/.ssh/engineering_hub", "MCP_USER@HOST"]
     }
   }
 }
@@ -52,7 +52,7 @@ Gemini CLI project `.gemini/settings.json`:
   "mcpServers": {
     "engineering-skills-hub": {
       "command": "ssh",
-      "args": ["-i", "C:/Users/USER/.ssh/engineering_hub", "-o", "IdentitiesOnly=yes", "MCP_USER@HOST"],
+      "args": ["-T", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "IdentitiesOnly=yes", "-i", "C:/Users/USER/.ssh/engineering_hub", "MCP_USER@HOST"],
       "timeout": 30000,
       "trust": false,
       "includeTools": ["list_skills", "search_skills", "read_skill", "list_integrations", "get_hub_info"]

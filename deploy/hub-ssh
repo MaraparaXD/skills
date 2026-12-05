@@ -1,0 +1,7 @@
+#!/bin/bash
+set -Eeuo pipefail
+if [[ -n "${SSH_ORIGINAL_COMMAND:-}" || $# -ne 0 ]]; then
+  echo "This SSH key only opens MCP stdio." >&2
+  exit 126
+fi
+exec /usr/bin/sudo -n -u engineering-hub -- /opt/engineering-skills-hub/bin/hub-stdio

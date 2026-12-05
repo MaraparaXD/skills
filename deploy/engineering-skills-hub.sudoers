@@ -1,0 +1,1 @@
+tiago ALL=(engineering-hub) NOPASSWD: /opt/engineering-skills-hub/bin/hub-stdio ""
