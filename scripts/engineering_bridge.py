@@ -128,18 +128,15 @@ def validate_call(options, tool, arguments):
                 raise ToolError("Browser origin is outside the local policy")
         elif arguments:
             raise ToolError("This browser tool does not accept arguments through the Bridge")
-    if name in {"serena", "promptfoo"}:
-        paths = [arguments["relative_path"]] if "relative_path" in arguments else []
-        if "configPaths" in arguments:
-            if not isinstance(arguments["configPaths"], list) or len(arguments["configPaths"]) > 3:
-                raise ToolError("Specify at most three configuration files")
-            paths.extend(arguments["configPaths"])
-        for value in paths:
-            if not isinstance(value, str):
-                raise ToolError("Path must be a string")
-            path = (options.workspace / value).resolve()
-            if not path.is_relative_to(options.workspace) or path.name.lower().startswith(("minhavps", "minha vps", ".env")):
-                raise ToolError("Path is outside the local policy")
+    if name == "promptfoo" and arguments:
+        raise ToolError("The Bridge validates only the included local echo fixture")
+    if name == "serena" and "relative_path" in arguments:
+        value = arguments["relative_path"]
+        if not isinstance(value, str):
+            raise ToolError("Path must be a string")
+        path = (options.workspace / value).resolve()
+        if not path.is_relative_to(options.workspace) or path.name.lower().startswith(("minhavps", "minha vps", ".env")):
+            raise ToolError("Path is outside the local policy")
 
 
 def settings(options):
@@ -183,16 +180,22 @@ def make_server(options):
             raise ToolError("Local integration is busy")
         async with gate:
             tools = (await client.list_tools()).tools
-            return [{"name": item.name,
-                     "input_schema": ({"type": "object", "properties": {}, "additionalProperties": False}
-                                      if options.integration == "playwright" and item.name != "browser_navigate"
-                                      else item.input_schema)}
+            def schema(item):
+                if options.integration == "promptfoo" or (
+                    options.integration == "playwright" and item.name != "browser_navigate"
+                ):
+                    return {"type": "object", "properties": {}, "additionalProperties": False}
+                return item.input_schema
+
+            return [{"name": item.name, "input_schema": schema(item)}
                     for item in tools if item.name in ALLOWED[options.integration]]
 
     @server.tool()
     async def call_local_tool(tool: str, arguments: dict) -> dict:
         """Call one tool from this integration's local allowlist."""
         validate_call(options, tool, arguments)
+        if options.integration == "promptfoo":
+            arguments = {"configPaths": [str(ROOT / "config" / "local" / "promptfoo-echo.yaml")]}
         if gate.locked():
             raise ToolError("Local integration is busy")
         async with gate:

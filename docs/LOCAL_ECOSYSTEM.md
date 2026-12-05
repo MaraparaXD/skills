@@ -13,7 +13,7 @@ uv run --locked python scripts/engineering_bridge.py render backend serena --cli
 uv run --locked python scripts/engineering_bridge.py render ai huggingface --client gemini
 ```
 
-The renderer emits one client entry at a time. The Bridge launches that integration on the developer machine. It advertises only `list_local_tools` and `call_local_tool`, filters discovery and calls against its fixed tool list, permits one call at a time, caps payload size, and connects to the project selected in the registration. Use the agent's normal approvals when applying a recommendation. Browser navigation is scoped to an explicit HTTP loopback origin, GitHub reads to an explicit repository, and PostgreSQL to the disposable reader on a specified loopback port. Semgrep is available as a WSL CLI.
+The renderer emits one client entry at a time. The Bridge launches that integration on the developer machine. It advertises only `list_local_tools` and `call_local_tool`, filters discovery and calls against its fixed tool list, permits one call at a time, caps payload size, and connects to the project selected in the registration. Use the agent's normal approvals when applying a recommendation. Browser navigation is scoped to an explicit HTTP loopback origin, GitHub reads to an explicit repository, and PostgreSQL to the disposable reader on a specified loopback port. Promptfoo validates the included echo configuration through the Bridge. To evaluate another project configuration, inspect it and use the CLI with normal approvals. Semgrep is available as a WSL CLI.
 
 ### Profiles
 
