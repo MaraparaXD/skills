@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "integrations": [
+    {
+      "id": "context7",
+      "name": "Context7",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://context7.com/docs/resources/developer",
+      "capabilities": [
+        "documentation search"
+      ],
+      "risk": "External npm package; optional API key; no credential stored by this hub.",
+      "version": "4.9.4"
+    },
+    {
+      "id": "serena",
+      "name": "Serena MCP",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://github.com/oraios/serena",
+      "capabilities": [
+        "project-local semantic code tools"
+      ],
+      "risk": "Project filesystem access; run locally in the selected workspace with least modes.",
+      "version": "2.1.0"
+    },
+    {
+      "id": "pal",
+      "name": "PAL MCP Server",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://github.com/BeehiveInnovations/pal-mcp-server",
+      "capabilities": [
+        "model-assisted coding and review"
+      ],
+      "risk": "Provider API keys and possible usage charges; keep keys local and delegation opt-in.",
+      "version": "9.8.2"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright MCP",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "capabilities": [
+        "browser automation"
+      ],
+      "risk": "Browser state can contain credentials; arbitrary browser code is high risk; use isolated profiles and exclude unsafe tools.",
+      "version": "0.0.86"
+    },
+    {
+      "id": "github",
+      "name": "GitHub MCP Server",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://github.com/github/github-mcp-server",
+      "capabilities": [
+        "repository operations"
+      ],
+      "risk": "OAuth scopes authorize API actions; start read-only and keep auth in the local client.",
+      "version": "2.3.0"
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep CLI",
+      "status": "local_opt_in",
+      "transport": "local CLI, no gateway adapter",
+      "source": "https://github.com/semgrep/semgrep",
+      "capabilities": [
+        "local static analysis"
+      ],
+      "risk": "Legacy standalone MCP repository is archived; use maintained CLI locally and review rules/network behavior.",
+      "version": "1.180.0"
+    },
+    {
+      "id": "shadcn",
+      "name": "shadcn/ui MCP",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://ui.shadcn.com/docs/mcp",
+      "capabilities": [
+        "component discovery and installation"
+      ],
+      "risk": "Can modify project files; scope to the selected repository and review each change.",
+      "version": "4.24.1"
+    },
+    {
+      "id": "postgres",
+      "name": "Postgres MCP Pro",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://github.com/crystaldba/postgres-mcp",
+      "capabilities": [
+        "database inspection and SQL tools"
+      ],
+      "risk": "Potential SQL writes; only disposable or least-privilege read-only database until separately authorized.",
+      "version": "0.3.0",
+      "upstream_revision": "03c9b31684c178dff0a4139811626411083cebf6"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face MCP",
+      "status": "local_opt_in",
+      "transport": "Streamable HTTP, client-side",
+      "source": "https://huggingface.co/mcp",
+      "capabilities": [
+        "model and dataset discovery"
+      ],
+      "risk": "Presets may submit jobs or consume paid compute; use read-only files preset and keep authentication local.",
+      "version": "managed endpoint"
+    },
+    {
+      "id": "promptfoo",
+      "name": "Promptfoo MCP",
+      "status": "local_opt_in",
+      "transport": "stdio client-side",
+      "source": "https://www.promptfoo.dev/docs/integrations/mcp-server/",
+      "capabilities": [
+        "local evaluation workflows"
+      ],
+      "risk": "May invoke paid model providers or publish results; exclude sharing tools and use local fixtures first.",
+      "version": "0.127.0"
+    }
+  ]
+}

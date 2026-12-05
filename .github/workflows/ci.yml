@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.13", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Install Python
+        run: uv python install ${{ matrix.python-version }}
+      - name: Sync locked dependencies
+        run: uv sync --locked --python ${{ matrix.python-version }}
+      - name: Run unit and MCP stdio integration tests
+        run: uv run --locked --python ${{ matrix.python-version }} python -m unittest discover -s tests -v
+
+  container:
+    name: Docker image and MCP stdio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HUB_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: astral-sh/setup-uv@v6
+      - name: Build image
+        run: docker compose build
+      - name: Start hardened service
+        run: docker compose up --detach --no-build --wait --wait-timeout 90
+      - name: Verify effective container restrictions
+        run: docker compose exec -T hub /opt/hub-venv/bin/python scripts/verify_container.py
+      - name: Exercise all five MCP tools via Compose stdio
+        run: >
+          uv run --locked --python 3.13 python scripts/smoke_mcp.py --
+          docker compose exec -T hub /opt/hub-venv/bin/python -m hub.server
+      - if: always()
+        name: Remove CI containers
+        run: docker compose down

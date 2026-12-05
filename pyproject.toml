@@ -1,0 +1,9 @@
+[project]
+name = "engineering-skills-hub"
+version = "0.1.0"
+description = "Read-only engineering skill catalog exposed over MCP stdio"
+requires-python = ">=3.11,<3.15"
+dependencies = ["mcp==2.3.0"]
+
+[tool.uv]
+package = false

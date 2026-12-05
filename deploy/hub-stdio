@@ -1,0 +1,23 @@
+#!/bin/bash
+set -Eeuo pipefail
+export PATH=/usr/bin:/bin
+base=/opt/engineering-skills-hub
+[[ $# -eq 0 && $(id -un) == engineering-hub ]] || exit 126
+release=$(readlink -e -- "$base/current")
+[[ "$release" =~ ^/opt/engineering-skills-hub/releases/[0-9a-f]{40}$ ]] || exit 70
+revision=${release##*/}
+runtime="/run/user/$(id -u)"
+for slot in 0 1 2; do
+  exec {lock_fd}<"$base/locks/$slot.lock"
+  if flock -n "$lock_fd"; then
+    /usr/bin/env -i PATH=/usr/bin:/bin HOME=/home/engineering-hub XDG_RUNTIME_DIR="$runtime" \
+      /usr/bin/docker --host "unix://$runtime/docker.sock" compose \
+      --project-name "engineering-hub-$revision" --project-directory "$release" \
+      --env-file "$release/release.env" --file "$release/compose.yaml" exec -T hub \
+      /usr/bin/timeout --signal=TERM --kill-after=10s 4h /opt/hub-venv/bin/python -m hub.server
+    exit 0
+  fi
+  exec {lock_fd}<&-
+done
+echo "All MCP sessions are in use." >&2
+exit 75

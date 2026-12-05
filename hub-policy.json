@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "default_profile": "default",
+  "legacy_allowlist": [],
+  "profiles": {
+    "default": {
+      "skill_allowlist": [
+        "multi-agent-orchestrator",
+        "token-optimizer",
+        "backend-engineering",
+        "database-engineering",
+        "secure-coding",
+        "devsecops-engineering",
+        "ai-engineering",
+        "computer-vision",
+        "ai-security",
+        "automated-testing"
+      ],
+      "integration_allowlist": []
+    },
+    "full-stack": {
+      "skill_allowlist": ["backend-engineering", "database-engineering", "secure-coding", "automated-testing"],
+      "integration_allowlist": ["context7", "serena", "github", "playwright", "shadcn", "postgres"]
+    },
+    "backend": {
+      "skill_allowlist": ["backend-engineering", "database-engineering", "automated-testing"],
+      "integration_allowlist": ["context7", "serena", "github", "postgres"]
+    },
+    "frontend": {
+      "skill_allowlist": ["automated-testing", "secure-coding", "token-optimizer"],
+      "integration_allowlist": ["context7", "serena", "playwright", "shadcn"]
+    },
+    "ai": {
+      "skill_allowlist": ["ai-engineering", "ai-security", "automated-testing"],
+      "integration_allowlist": ["context7", "huggingface", "promptfoo"]
+    },
+    "computer-vision": {
+      "skill_allowlist": ["computer-vision", "ai-engineering", "automated-testing"],
+      "integration_allowlist": ["huggingface", "context7", "promptfoo"]
+    },
+    "security": {
+      "skill_allowlist": ["secure-coding", "ai-security", "devsecops-engineering"],
+      "integration_allowlist": ["semgrep", "github", "serena"]
+    },
+    "devsecops": {
+      "skill_allowlist": ["devsecops-engineering", "secure-coding", "automated-testing"],
+      "integration_allowlist": ["semgrep", "github", "context7"]
+    },
+    "database": {
+      "skill_allowlist": ["database-engineering", "backend-engineering", "secure-coding"],
+      "integration_allowlist": ["postgres", "serena", "context7"]
+    },
+    "orchestrator": {
+      "skill_allowlist": ["multi-agent-orchestrator", "token-optimizer", "automated-testing"],
+      "integration_allowlist": ["pal", "serena", "context7", "github"]
+    }
+  }
+}

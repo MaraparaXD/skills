@@ -1,0 +1,7 @@
+prompts: ["Hello {{name}}"]
+providers: [echo]
+tests:
+  - vars: {name: World}
+    assert:
+      - type: equals
+        value: Hello World

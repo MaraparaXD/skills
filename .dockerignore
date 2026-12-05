@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!hub/*.py
+!catalog.json
+!hub-policy.json
+!integrations.json
+!build-info.json
+!skills/**/SKILL.md
+!plugins/**/SKILL.md
+!scripts/smoke_mcp.py
+!scripts/verify_container.py
