@@ -26,8 +26,12 @@ services:
         max-size: "10m"
         max-file: "3"
     healthcheck:
-      test: ["CMD", "/opt/hub-venv/bin/python", "/app/scripts/smoke_mcp.py"]
+      test:
+        - CMD
+        - /opt/hub-venv/bin/python
+        - -c
+        - "from hub.catalog import catalog_info, list_entries; assert catalog_info()['revision'] and len(list_entries()) == 10"
       interval: 2m
       timeout: 20s
-      start_period: 10s
+      start_period: 15s
       retries: 2

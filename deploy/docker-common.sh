@@ -39,7 +39,10 @@ activate_release() {
   local release=$1 old=''
   if [[ -L "$BASE/current" ]]; then old=$(current_release current); fi
   if ! compose_release "$release" up --detach --no-build --wait --wait-timeout 90 ||
-     ! compose_release "$release" exec -T hub /opt/hub-venv/bin/python scripts/verify_container.py; then
+     ! compose_release "$release" exec -T hub /opt/hub-venv/bin/python scripts/verify_container.py ||
+     ! timeout --kill-after=10s 90s bash -c \
+       'source "$1"; compose_release "$2" exec -T hub /opt/hub-venv/bin/python scripts/smoke_mcp.py' \
+       _ "${BASH_SOURCE[0]}" "$release"; then
     if [[ "$old" != "$release" ]]; then compose_release "$release" down || true; fi
     return 1
   fi

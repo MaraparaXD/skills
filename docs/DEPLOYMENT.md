@@ -43,4 +43,4 @@ Separate client setup from authenticated MCP validation, using the client approv
 
 ## Logs and health
 
-Compose's health check does a local MCP initialize and calls the five tools. Each user's MCP session carries JSON-RPC on stdout and diagnostic errors on stderr. The broker keeps request arguments and returned content out of service logs. Access can be audited by the server's SSH and sudo events without collecting MCP payloads.
+Compose's periodic health check reads build metadata and checks the default catalog. The deployment and rollback scripts then initialize MCP and call all five tools in the candidate before activation. Each user's MCP session carries JSON-RPC on stdout and diagnostic errors on stderr. The broker keeps request arguments and returned content out of service logs. Access can be audited by the server's SSH and sudo events without collecting MCP payloads.
