@@ -1,6 +1,7 @@
 """Exercise the Hub over stdio, locally or through a supplied launcher."""
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -46,7 +47,11 @@ async def main():
     if launcher[:1] == ["--"]:
         launcher = launcher[1:]
     command, *args = launcher or [sys.executable, "-m", "hub.server"]
-    params = StdioServerParameters(command=command, args=args, cwd=str(ROOT))
+    env = {}
+    if sys.platform == "win32" and "PROGRAMDATA" in os.environ:
+        # Windows OpenSSH needs this system path. The SDK's default env omits it.
+        env["PROGRAMDATA"] = os.environ["PROGRAMDATA"]
+    params = StdioServerParameters(command=command, args=args, cwd=str(ROOT), env=env)
     async with asyncio.timeout(45):
         await smoke(params)
 

@@ -1,5 +1,17 @@
 # Client validation
 
+## Remote Compose deployment, 2026-12-05
+
+The independent MCP SDK smoke completed all five tool calls through Windows OpenSSH and the restricted SSH key against deployed revision `2e8cbcbbe94cf3bd89238052963e344fefcf7e77`. A command supplied with the same key was rejected. On Windows, the smoke passes the OS path in `PROGRAMDATA` because the MCP SDK's default child environment omits it and Windows OpenSSH needs it.
+
+| Client | Registration | Verification |
+|---|---|---|
+| Codex CLI `0.174.0-alpha.17` | User configuration | Its app server discovered the five tools using a named MCP discovery request. |
+| Claude Code `2.1.305` | Local scope for this project | `claude mcp get engineering-skills-hub` reported Connected. |
+| Gemini CLI `0.72.0` | User configuration with an explicit tool list | The isolated check showed the server disabled by workspace trust. Trust approval and an authenticated-user check are pending. |
+
+## Earlier local validation
+
 Checked 2026-12-04 on the Windows development host. Existing user configuration and authentication were not edited.
 
 | Client | Installed version | Result |
