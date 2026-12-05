@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "coordinator": "codex",
+  "roles": {
+    "architecture_review": "claude",
+    "security_review": "claude",
+    "research": "gemini",
+    "test_review": "gemini"
+  },
+  "max_parallel": 1,
+  "max_tasks": 2,
+  "max_task_characters": 4000,
+  "max_result_characters": 3000,
+  "worker_access": "read_only",
+  "allow_worker_delegation": false,
+  "requires_provider_allowance_confirmation": true
+}

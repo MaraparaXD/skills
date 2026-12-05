@@ -13,6 +13,7 @@ Personal skill catalog and read-only MCP server for engineering agents. Original
 - `docs/INTEGRATIONS.md`: local/remote tooling roadmap.
 - `docs/SKILL_AUDIT.md`: per-skill review, compatibility, and license-provenance findings.
 - `docs/CLIENT_VALIDATION.md`: current CLI compatibility and isolated-check results.
+- `docs/LOCAL_ECOSYSTEM.md`: project profiles, pinned local tools, Bridge and validation.
 
 The server exposes `list_skills`, `search_skills`, `read_skill`, `list_integrations` and `get_hub_info`. It does not execute skills, commands, model calls or other MCPs. `include_legacy=true` cannot bypass administrator allowlists. Clients use returned skill text as optional reference material within their own permission boundary. No model API keys are required.
 

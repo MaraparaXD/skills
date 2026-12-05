@@ -1,5 +1,9 @@
 # Client validation
 
+## Local ecosystem follow-up, 2026-12-05
+
+The remote smoke again called all five Hub tools against production revision `2e8cbcb`. Claude Code reported both the remote Hub and the local Context7 Bridge as connected. Context7 is registered in Codex, Claude Code and Gemini CLI. An SDK client exercised the Bridge's public documentation lookup and confirmed that it rejects calls outside the allowlist. Gemini's direct check still needs the workspace trust decision and any login it prompts for.
+
 ## Remote Compose deployment, 2026-12-05
 
 The independent MCP SDK smoke completed all five tool calls through Windows OpenSSH and the restricted SSH key against deployed revision `2e8cbcbbe94cf3bd89238052963e344fefcf7e77`. A command supplied with the same key was rejected. On Windows, the smoke passes the OS path in `PROGRAMDATA` because the MCP SDK's default child environment omits it and Windows OpenSSH needs it.

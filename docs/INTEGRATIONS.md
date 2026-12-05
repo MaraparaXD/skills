@@ -1,6 +1,6 @@
 # External integrations
 
-Registry entries are metadata only. `list_integrations` reports only IDs in the active administrator profile and never launches or probes a subprocess. The default profile exposes none. All ten entries below are `prepared_not_installed`; none has been functionally validated by this repository. Keep integrations in each agent's local environment when they need project files, browser sessions, database access, terminal access, or agent authentication.
+Registry entries describe local integrations and their pinned versions. `list_integrations` reports only IDs in the active administrator profile. The default profile exposes none. See [Local ecosystem](LOCAL_ECOSYSTEM.md) for installation, observed test results and authentication requirements. Integrations that need project files, browser sessions, databases or authentication run on the developer machine.
 
 | Integration | Intended placement | Safe initial boundary |
 |---|---|---|
