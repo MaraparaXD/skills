@@ -6,6 +6,8 @@
 *.key
 .venv/
 /.venv-*/
+/minhavps.txt
+/minha vps.txt
 __pycache__/
 .pytest_cache/
 *.pyc

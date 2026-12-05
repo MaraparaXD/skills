@@ -1,0 +1,33 @@
+services:
+  hub:
+    image: "${HUB_IMAGE:-engineering-skills-hub:local}"
+    pull_policy: never
+    build:
+      context: .
+      args:
+        HUB_REVISION: "${HUB_REVISION:-working-tree}"
+    # The SSH broker opens a separate stdio process for each client.
+    entrypoint: ["/bin/sleep", "infinity"]
+    command: []
+    user: "10001:10001"
+    init: true
+    network_mode: none
+    read_only: true
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.25
+    pids_limit: 32
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "/opt/hub-venv/bin/python", "/app/scripts/smoke_mcp.py"]
+      interval: 2m
+      timeout: 20s
+      start_period: 10s
+      retries: 2
